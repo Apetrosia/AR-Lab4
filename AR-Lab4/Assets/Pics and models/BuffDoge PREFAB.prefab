@@ -9,6 +9,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 04039d837408f20498159366fee743a7, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 04039d837408f20498159366fee743a7, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 04039d837408f20498159366fee743a7, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 04039d837408f20498159366fee743a7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -48,9 +60,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 04039d837408f20498159366fee743a7, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 04039d837408f20498159366fee743a7, type: 3}
       propertyPath: m_Name
       value: BuffDoge PREFAB
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 04039d837408f20498159366fee743a7, type: 3}
+      propertyPath: m_TagString
+      value: ARModel
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -62,7 +82,10 @@ PrefabInstance:
       addedObject: {fileID: 4377527079064702378}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 04039d837408f20498159366fee743a7, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1540033662339739686}
+      addedObject: {fileID: 8357147810948611163}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 04039d837408f20498159366fee743a7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4229902406031047715}
   m_SourcePrefab: {fileID: 100100000, guid: 04039d837408f20498159366fee743a7, type: 3}
 --- !u!1 &1730613813972769691 stripped
 GameObject:
@@ -90,25 +113,35 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.02691698, y: 0.020974146, z: 0.021787524}
   m_Center: {x: 0.00067687035, y: 0.010604679, z: 0}
---- !u!64 &1540033662339739686
-MeshCollider:
+--- !u!114 &8357147810948611163
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1730613813972769691}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2959467708922500008, guid: 04039d837408f20498159366fee743a7, type: 3}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbca77d3b96ed414cbbb30625a10f1fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HideWhenLost
+  model: {fileID: 2348173632896454663}
+--- !u!114 &4229902406031047715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1730613813972769691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b08aee44d2b2794dbfbe4a2eebc920d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TapToScale
+  bigScale: 3
+  smallScale: 2
+--- !u!1 &2348173632896454663 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: -5452897404526430515, guid: 04039d837408f20498159366fee743a7, type: 3}
+  m_PrefabInstance: {fileID: 1496613213774948042}
+  m_PrefabAsset: {fileID: 0}
