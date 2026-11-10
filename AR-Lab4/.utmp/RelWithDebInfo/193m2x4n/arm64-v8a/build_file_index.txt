@@ -1,0 +1,2 @@
+C:\Users\APETROSIA_PC\Desktop\progr\AR\AR-Lab4\AR-Lab4\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\CMakeLists.txt
+C:\Users\APETROSIA_PC\Desktop\progr\AR\AR-Lab4\AR-Lab4\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\src\main\cpp\GameActivity\CMakeLists.txt

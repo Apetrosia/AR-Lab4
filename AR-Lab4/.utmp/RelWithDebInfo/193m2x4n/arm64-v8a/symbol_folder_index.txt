@@ -1,0 +1,1 @@
+C:\Users\APETROSIA_PC\Desktop\progr\AR\AR-Lab4\AR-Lab4\Library\Bee\Android\Prj\IL2CPP\Gradle\unityLibrary\build\intermediates\cxx\RelWithDebInfo\193m2x4n\obj\arm64-v8a

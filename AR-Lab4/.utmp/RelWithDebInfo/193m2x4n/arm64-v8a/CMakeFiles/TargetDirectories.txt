@@ -1,0 +1,5 @@
+C:/Users/APETROSIA_PC/Desktop/progr/AR/AR-Lab4/AR-Lab4/.utmp/RelWithDebInfo/193m2x4n/arm64-v8a/CMakeFiles/edit_cache.dir
+C:/Users/APETROSIA_PC/Desktop/progr/AR/AR-Lab4/AR-Lab4/.utmp/RelWithDebInfo/193m2x4n/arm64-v8a/CMakeFiles/rebuild_cache.dir
+C:/Users/APETROSIA_PC/Desktop/progr/AR/AR-Lab4/AR-Lab4/.utmp/RelWithDebInfo/193m2x4n/arm64-v8a/GameActivity/CMakeFiles/game.dir
+C:/Users/APETROSIA_PC/Desktop/progr/AR/AR-Lab4/AR-Lab4/.utmp/RelWithDebInfo/193m2x4n/arm64-v8a/GameActivity/CMakeFiles/edit_cache.dir
+C:/Users/APETROSIA_PC/Desktop/progr/AR/AR-Lab4/AR-Lab4/.utmp/RelWithDebInfo/193m2x4n/arm64-v8a/GameActivity/CMakeFiles/rebuild_cache.dir
