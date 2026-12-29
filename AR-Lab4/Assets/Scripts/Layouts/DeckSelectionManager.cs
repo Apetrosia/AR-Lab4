@@ -5,9 +5,26 @@ using UnityEngine.InputSystem;
 using UnityEngine.XR.ARFoundation;
 using UnityEngine.XR.ARSubsystems;
 
+/// <summary>Выбранная карта: имя + была ли она перевёрнута в момент тапа.</summary>
+public readonly struct SelectedCard
+{
+    public readonly string Name;
+    public readonly bool Reversed;
+
+    public SelectedCard(string name, bool reversed)
+    {
+        Name = name;
+        Reversed = reversed;
+    }
+
+    /// <summary>Как карта показывается в списке и сохраняется в JSON: "-Arcana_4" если перевёрнута.</summary>
+    public string DisplayName => Reversed ? "-" + Name : Name;
+}
+
 /// <summary>
 /// Отвечает за "расклад": какие карты сейчас выбраны, и за тапы по распознанным
 /// изображениям / лейблам. Тап по карте добавляет её в расклад, повторный — убирает.
+/// Перевёрнутость карты определяется в момент тапа.
 /// </summary>
 public class DeckSelectionManager : MonoBehaviour
 {
@@ -16,12 +33,12 @@ public class DeckSelectionManager : MonoBehaviour
     [Tooltip("Максимальная дистанция тапа по AR-объектам, м")]
     [SerializeField] private float rayDistance = 25f;
 
-    private readonly List<string> selectedCards = new List<string>();
+    private readonly List<SelectedCard> selectedCards = new List<SelectedCard>();
     private Camera arCamera;
 
     public event Action SelectionChanged;
 
-    public IReadOnlyList<string> SelectedCards => selectedCards;
+    public IReadOnlyList<SelectedCard> SelectedCards => selectedCards;
     public int Count => selectedCards.Count;
     public bool HasSelection => selectedCards.Count > 0;
 
@@ -38,16 +55,33 @@ public class DeckSelectionManager : MonoBehaviour
 
     public bool IsSelected(string cardName)
     {
-        return !string.IsNullOrEmpty(cardName) && selectedCards.Contains(cardName);
+        if (string.IsNullOrEmpty(cardName)) return false;
+
+        for (int i = 0; i < selectedCards.Count; i++)
+        {
+            if (selectedCards[i].Name == cardName)
+                return true;
+        }
+
+        return false;
     }
 
-    public void Toggle(string cardName)
+    public void Toggle(string cardName, bool reversed)
     {
         if (string.IsNullOrEmpty(cardName)) return;
 
-        if (!selectedCards.Remove(cardName))
-            selectedCards.Add(cardName);
+        // Ищем по имени карты: повторный тап убирает её, даже если карту повернули
+        for (int i = 0; i < selectedCards.Count; i++)
+        {
+            if (selectedCards[i].Name == cardName)
+            {
+                selectedCards.RemoveAt(i);
+                SelectionChanged?.Invoke();
+                return;
+            }
+        }
 
+        selectedCards.Add(new SelectedCard(cardName, reversed));
         SelectionChanged?.Invoke();
     }
 
@@ -61,18 +95,17 @@ public class DeckSelectionManager : MonoBehaviour
 
     private void Update()
     {
+        EnsureCamera();
+
+        // Если карта из расклада сейчас видна в другом положении — обновляем её ориентацию
+        UpdateSelectedOrientations();
+
         if (!TryGetTapPosition(out Vector2 screenPosition)) return;
 
         // Не выделяем карты сквозь интерфейс
         if (UIBuilder.IsPointerOverUI(screenPosition)) return;
 
-        if (arCamera == null)
-        {
-            arCamera = Camera.main;
-            if (arCamera == null)
-                arCamera = FindAnyObjectByType<Camera>();
-            if (arCamera == null) return;
-        }
+        if (arCamera == null) return;
 
         Ray ray = arCamera.ScreenPointToRay(screenPosition);
         RaycastHit[] hits = Physics.RaycastAll(ray, rayDistance);
@@ -93,9 +126,69 @@ public class DeckSelectionManager : MonoBehaviour
             string name = TrackedImageName.Get(trackedImage);
             if (string.IsNullOrEmpty(name)) continue;
 
-            Toggle(name);
+            // Ориентацию фиксируем именно в момент тапа
+            bool reversed = TrackedImagePose.IsReversed(trackedImage, arCamera);
+            Toggle(name, reversed);
             return;
         }
+    }
+
+    private void EnsureCamera()
+    {
+        if (arCamera != null) return;
+
+        arCamera = Camera.main;
+        if (arCamera == null)
+            arCamera = FindAnyObjectByType<Camera>();
+    }
+
+    /// <summary>
+    /// Пересчитывает ориентацию уже выбранных карт по текущему трекингу:
+    /// если карта была перевёрнута, а теперь лежит прямо — минус убирается из списка.
+    /// </summary>
+    private void UpdateSelectedOrientations()
+    {
+        if (selectedCards.Count == 0) return;
+
+        EnsureCamera();
+
+        var trackedImages = FindObjectsByType<ARTrackedImage>(FindObjectsSortMode.None);
+        if (trackedImages == null || trackedImages.Length == 0) return;
+
+        bool changed = false;
+
+        for (int i = 0; i < trackedImages.Length; i++)
+        {
+            ARTrackedImage image = trackedImages[i];
+            if (image == null) continue;
+
+            if (image.trackingState != TrackingState.Tracking && image.trackingState != TrackingState.Limited)
+                continue;
+
+            string name = TrackedImageName.Get(image);
+            if (string.IsNullOrEmpty(name)) continue;
+
+            bool reversed = TrackedImagePose.IsReversed(image, arCamera);
+            if (SetReversed(name, reversed))
+                changed = true;
+        }
+
+        if (changed)
+            SelectionChanged?.Invoke();
+    }
+
+    private bool SetReversed(string cardName, bool reversed)
+    {
+        for (int i = 0; i < selectedCards.Count; i++)
+        {
+            if (selectedCards[i].Name != cardName) continue;
+            if (selectedCards[i].Reversed == reversed) return false;
+
+            selectedCards[i] = new SelectedCard(cardName, reversed);
+            return true;
+        }
+
+        return false;
     }
 
     private bool TryGetTapPosition(out Vector2 position)

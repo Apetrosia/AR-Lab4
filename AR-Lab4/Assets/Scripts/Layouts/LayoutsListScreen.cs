@@ -17,7 +17,7 @@ public class LayoutsListScreen : MonoBehaviour
 
     [Header("Сцена")]
     [Tooltip("Сцена, в которую возвращает кнопка 'Назад'")]
-    [SerializeField] private string arSceneName = "SampleScene";
+    [SerializeField] private string arSceneName = "CameraScene";
 
     private void Start()
     {
@@ -85,12 +85,16 @@ public class LayoutsListScreen : MonoBehaviour
 
     private void GoBack()
     {
-        if (!Application.CanStreamedLevelBeLoaded(arSceneName))
+        if (Application.CanStreamedLevelBeLoaded(arSceneName))
         {
-            Debug.LogWarning($"[LayoutsListScreen] Сцена '{arSceneName}' не добавлена в Build Settings.");
+            SceneManager.LoadScene(arSceneName);
             return;
         }
 
-        SceneManager.LoadScene(arSceneName);
+        // Страховка: если сцену переименовали — возвращаемся в первую сцену из Build Settings
+        Debug.LogWarning($"[LayoutsListScreen] Сцена '{arSceneName}' не найдена, открываю первую сцену из Build Settings.");
+
+        if (SceneManager.sceneCountInBuildSettings > 0)
+            SceneManager.LoadScene(0);
     }
 }

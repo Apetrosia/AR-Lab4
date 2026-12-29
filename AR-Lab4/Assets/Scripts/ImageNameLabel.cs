@@ -69,7 +69,7 @@ public class ImageNameLabel : MonoBehaviour
             label.outlineWidth = outlineWidth;
         }
 
-        SetText(GetImageName());
+        SetText(GetDisplayName());
     }
 
     private void SetText(string value)
@@ -96,9 +96,9 @@ public class ImageNameLabel : MonoBehaviour
         bool isTracked = trackedImage == null ||
                          trackedImage.trackingState == TrackingState.Tracking;
 
-        // Имя изображения берётся автоматически из reference image
-        // (оно может появиться не сразу, поэтому обновляем каждый кадр)
-        SetText(GetImageName());
+        // Имя изображения берётся автоматически из reference image;
+        // если карта перевёрнута — добавляем дефис перед названием
+        SetText(GetDisplayName());
 
         // Пока картинка не отслеживается — прячем и модель (HideWhenLost), и подпись
         if (!isTracked || !TryGetModelBounds(out Bounds bounds) || string.IsNullOrEmpty(currentName))
@@ -156,6 +156,16 @@ public class ImageNameLabel : MonoBehaviour
     private string GetImageName()
     {
         return TrackedImageName.Get(trackedImage);
+    }
+
+    /// <summary>Название карты для лейбла: "-Arcana_4" если карта перевёрнута.</summary>
+    private string GetDisplayName()
+    {
+        string imageName = GetImageName();
+        if (string.IsNullOrEmpty(imageName)) return string.Empty;
+
+        bool reversed = TrackedImagePose.IsReversed(trackedImage, arCamera);
+        return reversed ? "-" + imageName : imageName;
     }
 
     private bool TryGetModelBounds(out Bounds bounds)

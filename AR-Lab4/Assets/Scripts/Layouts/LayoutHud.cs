@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -77,7 +78,18 @@ public class LayoutHud : MonoBehaviour
         if (headerContent != null)
         {
             // Пустое состояние ничего не показываем
-            headerContent.text = count == 0 ? string.Empty : string.Join("\n", selection.SelectedCards);
+            if (count == 0)
+            {
+                headerContent.text = string.Empty;
+            }
+            else
+            {
+                var lines = new List<string>(count);
+                foreach (SelectedCard card in selection.SelectedCards)
+                    lines.Add(card.DisplayName);
+
+                headerContent.text = string.Join("\n", lines);
+            }
         }
 
         // Панель растёт вместе со списком
@@ -95,7 +107,11 @@ public class LayoutHud : MonoBehaviour
     {
         if (selection == null || !selection.HasSelection) return;
 
-        LayoutStorage.Add(selection.SelectedCards);
+        var cards = new List<string>(selection.Count);
+        foreach (SelectedCard card in selection.SelectedCards)
+            cards.Add(card.DisplayName);
+
+        LayoutStorage.Add(cards);
         selection.Clear();
 
         if (toast != null)

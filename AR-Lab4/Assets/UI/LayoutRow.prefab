@@ -12,7 +12,6 @@ GameObject:
   - component: {fileID: 1600000039}
   - component: {fileID: 1600000052}
   - component: {fileID: 1600000065}
-  - component: {fileID: 1600000078}
   - component: {fileID: 1600000533}
   m_Layer: 5
   m_Name: LayoutRow
@@ -40,7 +39,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 160}
+  m_SizeDelta: {x: 0, y: 186}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &1600000039
 CanvasRenderer:
@@ -94,7 +93,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Padding:
     m_Left: 32
-    m_Right: 24
+    m_Right: 116
     m_Top: 24
     m_Bottom: 24
   m_ChildAlignment: 3
@@ -106,20 +105,6 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!114 &1600000078
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1600000013}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_HorizontalFit: 0
-  m_VerticalFit: 2
 --- !u!114 &1600000533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -136,6 +121,9 @@ MonoBehaviour:
   cardsText: {fileID: 1600000247}
   dateText: {fileID: 1600000299}
   deleteButton: {fileID: 1600000468}
+  cardsLayoutElement: {fileID: 1600000780}
+  fallbackMeasureWidth: 700
+  minCardsHeight: 44
 --- !u!1 &1600000091
 GameObject:
   m_ObjectHideFlags: 0
@@ -388,6 +376,7 @@ GameObject:
   - component: {fileID: 1600000221}
   - component: {fileID: 1600000234}
   - component: {fileID: 1600000247}
+  - component: {fileID: 1600000780}
   m_Layer: 5
   m_Name: Cards
   m_TagString: Untagged
@@ -699,11 +688,11 @@ RectTransform:
   - {fileID: 1600000429}
   m_Father: {fileID: 1600000026}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 96, y: 96}
-  m_Pivot: {x: 0.5, y: 0.5}
+  m_AnchorMin: {x: 1, y: 0.5}
+  m_AnchorMax: {x: 1, y: 0.5}
+  m_AnchoredPosition: {x: -24, y: 0}
+  m_SizeDelta: {x: 76, y: 76}
+  m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1600000351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -716,11 +705,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_IgnoreLayout: 0
+  m_IgnoreLayout: 1
   m_MinWidth: -1
   m_MinHeight: -1
-  m_PreferredWidth: 96
-  m_PreferredHeight: 96
+  m_PreferredWidth: 76
+  m_PreferredHeight: 76
   m_FlexibleWidth: 0
   m_FlexibleHeight: 0
   m_LayoutPriority: 1
@@ -759,7 +748,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 138.24, y: 138.24}
+  m_SizeDelta: {x: 109.44, y: 109.44}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1600000390
 CanvasRenderer:
@@ -789,7 +778,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: c3d4e5f60718293a4b5c6d7e8f90123, type: 3}
+  m_Sprite: {fileID: 21300000, guid: f2a3b4c5d60718293a4b5c6d7e8f9012, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -866,8 +855,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a1b2c3d4e5f60718293a4b5c6d7e8f90, type: 3}
-  m_Type: 1
+  m_Sprite: {fileID: 21300000, guid: e1f2a3b4c5d60718293a4b5c6d7e8f90, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -955,7 +944,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 55.68, y: 55.68}
+  m_SizeDelta: {x: 44.08, y: 44.08}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1600000507
 CanvasRenderer:
@@ -995,3 +984,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1600000780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1600000208}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: 44
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: 0
+  m_LayoutPriority: 1
