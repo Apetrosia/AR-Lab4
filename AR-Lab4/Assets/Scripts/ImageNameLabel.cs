@@ -25,6 +25,7 @@ public class ImageNameLabel : MonoBehaviour
 
     private ARTrackedImage trackedImage;
     private TextMeshPro label;
+    private BoxCollider labelCollider;
     private Camera arCamera;
 
     private Collider modelCollider;
@@ -49,6 +50,7 @@ public class ImageNameLabel : MonoBehaviour
         go.transform.SetParent(transform, false);
 
         label = go.AddComponent<TextMeshPro>();
+        labelCollider = go.AddComponent<BoxCollider>();
         label.alignment = TextAlignmentOptions.Center;
         label.color = textColor;
         label.fontSize = 12f;
@@ -131,6 +133,19 @@ public class ImageNameLabel : MonoBehaviour
             else
                 label.transform.rotation = arCamera.transform.rotation;
         }
+
+        // Коллайдер по размеру текста, чтобы по лейблу тоже можно было тапнуть
+        if (labelCollider != null)
+        {
+            Bounds localBounds = label.bounds;
+            labelCollider.center = label.transform.InverseTransformPoint(localBounds.center);
+            Vector3 localSize = label.transform.InverseTransformVector(localBounds.size);
+            labelCollider.size = new Vector3(
+                Mathf.Abs(localSize.x),
+                Mathf.Abs(localSize.y),
+                Mathf.Max(Mathf.Abs(localSize.z), 0.01f));
+            labelCollider.isTrigger = false;
+        }
     }
 
     /// <summary>
@@ -140,17 +155,7 @@ public class ImageNameLabel : MonoBehaviour
     /// </summary>
     private string GetImageName()
     {
-        if (trackedImage == null) return string.Empty;
-
-        XRReferenceImage referenceImage = trackedImage.referenceImage;
-
-        if (!string.IsNullOrEmpty(referenceImage.name))
-            return referenceImage.name;
-
-        if (referenceImage.texture != null)
-            return referenceImage.texture.name;
-
-        return string.Empty;
+        return TrackedImageName.Get(trackedImage);
     }
 
     private bool TryGetModelBounds(out Bounds bounds)
