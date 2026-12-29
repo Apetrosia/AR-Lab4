@@ -456,7 +456,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_SerializedLibrary: {fileID: 11400000, guid: 9d7cfe58fbb4eb04c923494fd26841a5, type: 2}
-  m_MaxNumberOfMovingImages: 1
+  m_MaxNumberOfMovingImages: 2
   m_TrackedImagePrefab: {fileID: 1730613813972769691, guid: 409af8e5dee3db8468fe7d1f5000ee45, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

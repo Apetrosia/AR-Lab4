@@ -21,9 +21,19 @@ MonoBehaviour:
       m_GuidLow: 4820846649502198957
       m_GuidHigh: 3413498825847320972
     m_SerializedTextureGuid:
-      m_GuidLow: 8873390785046458685
-      m_GuidHigh: 664047867761583562
+      m_GuidLow: 1793637738784050909
+      m_GuidHigh: 6827543385382812408
     m_Size: {x: 0.1, y: 0.17777778}
     m_SpecifySize: 1
-    m_Name: caaaaaaaaaaaaaaat
+    m_Name: cat
+    m_Texture: {fileID: 0}
+  - m_SerializedGuid:
+      m_GuidLow: 4987927027270996205
+      m_GuidHigh: 2752613088222778547
+    m_SerializedTextureGuid:
+      m_GuidLow: 18074342296750361559
+      m_GuidHigh: 18013744309027236232
+    m_Size: {x: 0.1, y: 0.17667845}
+    m_SpecifySize: 1
+    m_Name: Arcana_0
     m_Texture: {fileID: 0}
