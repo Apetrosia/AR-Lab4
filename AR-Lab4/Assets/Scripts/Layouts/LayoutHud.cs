@@ -4,25 +4,32 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
-/// UI AR-сцены: слева сверху хедер "Расклад" со списком выбранных карт,
-/// внизу кнопка "Сохранить" (появляется при 1+ карте) и переход в "Мои расклады".
+/// AR HUD: хедер "Расклад" со списком выбранных карт, кнопка "Сохранить"
+/// (появляется при 1+ карте) и переход в "Мои расклады".
+/// Все элементы лежат в сцене (Canvas "LayoutCanvas" в SampleScene),
+/// скрипт только обновляет их содержимое и видимость.
 /// </summary>
 public class LayoutHud : MonoBehaviour
 {
+    [Header("Ссылки на UI")]
+    [SerializeField] private RectTransform headerPanel;
+    [SerializeField] private TextMeshProUGUI headerTitle;
+    [SerializeField] private TextMeshProUGUI headerContent;
+    [SerializeField] private Button saveButton;
+    [SerializeField] private Button myLayoutsButton;
+    [SerializeField] private TextMeshProUGUI toast;
+
+    [Header("Сцена")]
     [Tooltip("Имя сцены со списком сохранённых раскладов")]
     [SerializeField] private string layoutsSceneName = "MyLayouts";
 
-    private DeckSelectionManager selection;
-    private Image headerPanel;
-    private TextMeshProUGUI headerTitle;
-    private TextMeshProUGUI headerContent;
-    private Button saveButton;
-    private TextMeshProUGUI toast;
-    private float toastHideTime;
+    [Header("Размеры хедера")]
+    [SerializeField] private float headerWidth = 480f;
+    [SerializeField] private float headerBaseHeight = 116f;
+    [SerializeField] private float headerLineHeight = 46f;
 
-    private const float HeaderWidth = 480f;
-    private const float HeaderBaseHeight = 116f;
-    private const float HeaderLineHeight = 46f;
+    private DeckSelectionManager selection;
+    private float toastHideTime;
 
     private void Start()
     {
@@ -33,7 +40,16 @@ public class LayoutHud : MonoBehaviour
             selection = gameObject.AddComponent<DeckSelectionManager>();
 
         selection.SelectionChanged += Refresh;
-        BuildUI();
+
+        if (saveButton != null)
+            saveButton.onClick.AddListener(SaveLayout);
+
+        if (myLayoutsButton != null)
+            myLayoutsButton.onClick.AddListener(OpenLayoutsScene);
+
+        if (toast != null)
+            toast.gameObject.SetActive(false);
+
         Refresh();
     }
 
@@ -49,125 +65,30 @@ public class LayoutHud : MonoBehaviour
             toast.gameObject.SetActive(false);
     }
 
-    private void BuildUI()
-    {
-        Canvas canvas = UIBuilder.CreateCanvas("LayoutCanvas");
-
-        // ── Хедер "Расклад" ─────────────────────────────────────────────
-        headerPanel = UIBuilder.CreatePanel(
-            canvas.transform,
-            "DeckHeader",
-            new Vector2(0f, 1f),
-            new Vector2(0f, 1f),
-            new Vector2(0f, 1f),
-            new Vector2(32f, -32f),
-            new Vector2(HeaderWidth, HeaderBaseHeight),
-            UIBuilder.PanelColor);
-
-        headerTitle = UIBuilder.CreateText(
-            headerPanel.transform,
-            "Title",
-            "Расклад",
-            46f,
-            UIBuilder.TextColor,
-            TextAlignmentOptions.Left,
-            new Vector2(0f, 1f),
-            new Vector2(1f, 1f),
-            new Vector2(0f, 1f),
-            new Vector2(28f, -24f),
-            new Vector2(-56f, 56f),
-            bold: true);
-
-        headerContent = UIBuilder.CreateText(
-            headerPanel.transform,
-            "Content",
-            "Пусто",
-            34f,
-            UIBuilder.MutedTextColor,
-            TextAlignmentOptions.TopLeft,
-            new Vector2(0f, 1f),
-            new Vector2(1f, 1f),
-            new Vector2(0f, 1f),
-            new Vector2(28f, -88f),
-            new Vector2(-56f, 10f),
-            wrap: true);
-
-        // ── Кнопка "Мои расклады" ───────────────────────────────────────
-        UIBuilder.CreateButton(
-            canvas.transform,
-            "MyLayoutsButton",
-            "Мои расклады",
-            34f,
-            new Vector2(1f, 1f),
-            new Vector2(1f, 1f),
-            new Vector2(1f, 1f),
-            new Vector2(-32f, -32f),
-            new Vector2(320f, 90f),
-            new Color(0.16f, 0.12f, 0.24f, 0.9f),
-            UIBuilder.RoundedSprite,
-            OpenLayoutsScene);
-
-        // ── Кнопка "Сохранить" ──────────────────────────────────────────
-        saveButton = UIBuilder.CreateButton(
-            canvas.transform,
-            "SaveButton",
-            "Сохранить",
-            48f,
-            new Vector2(0.5f, 0f),
-            new Vector2(0.5f, 0f),
-            new Vector2(0.5f, 0f),
-            new Vector2(0f, 72f),
-            new Vector2(640f, 132f),
-            Color.white,
-            UIBuilder.GradientSprite,
-            SaveLayout);
-
-        saveButton.gameObject.SetActive(false);
-
-        // ── Всплывающее подтверждение ───────────────────────────────────
-        toast = UIBuilder.CreateText(
-            canvas.transform,
-            "Toast",
-            "Расклад сохранён",
-            34f,
-            new Color(0.95f, 0.85f, 1f),
-            TextAlignmentOptions.Center,
-            new Vector2(0.5f, 0f),
-            new Vector2(0.5f, 0f),
-            new Vector2(0.5f, 0f),
-            new Vector2(0f, 232f),
-            new Vector2(720f, 48f),
-            bold: true);
-
-        toast.gameObject.SetActive(false);
-    }
-
     private void Refresh()
     {
-        if (headerPanel == null) return;
+        if (selection == null || headerPanel == null) return;
 
         int count = selection.Count;
 
-        headerTitle.text = count > 0 ? $"Расклад ({count})" : "Расклад";
+        if (headerTitle != null)
+            headerTitle.text = count > 0 ? $"Расклад ({count})" : "Расклад";
 
-        if (count == 0)
+        if (headerContent != null)
         {
-            headerContent.text = "Пусто — нажмите на карту";
-            headerContent.color = UIBuilder.MutedTextColor;
-        }
-        else
-        {
-            headerContent.text = string.Join("\n", selection.SelectedCards);
-            headerContent.color = UIBuilder.TextColor;
+            // Пустое состояние ничего не показываем
+            headerContent.text = count == 0 ? string.Empty : string.Join("\n", selection.SelectedCards);
         }
 
         // Панель растёт вместе со списком
-        float contentHeight = count == 0 ? HeaderLineHeight : count * HeaderLineHeight;
-        headerPanel.rectTransform.sizeDelta = new Vector2(HeaderWidth, HeaderBaseHeight + contentHeight);
+        float contentHeight = count * headerLineHeight;
+        headerPanel.sizeDelta = new Vector2(headerWidth, headerBaseHeight + contentHeight);
 
-        headerContent.rectTransform.sizeDelta = new Vector2(-56f, contentHeight);
+        if (headerContent != null)
+            headerContent.rectTransform.sizeDelta = new Vector2(-56f, contentHeight);
 
-        saveButton.gameObject.SetActive(count > 0);
+        if (saveButton != null)
+            saveButton.gameObject.SetActive(count > 0);
     }
 
     private void SaveLayout()
@@ -177,9 +98,12 @@ public class LayoutHud : MonoBehaviour
         LayoutStorage.Add(selection.SelectedCards);
         selection.Clear();
 
-        toast.text = "Расклад сохранён";
-        toast.gameObject.SetActive(true);
-        toastHideTime = Time.time + 2f;
+        if (toast != null)
+        {
+            toast.text = "Расклад сохранён";
+            toast.gameObject.SetActive(true);
+            toastHideTime = Time.time + 2f;
+        }
     }
 
     private void OpenLayoutsScene()
